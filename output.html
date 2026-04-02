@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical Output</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="page-container">
+        <div class="card output-card">
+            <h1>Medical Query Analysis Result</h1>
+
+            <div class="result-grid">
+                <div class="result-item"><strong>Input Query:</strong> {{ result.query }}</div>
+                <div class="result-item"><strong>Language:</strong> {{ result.language }}</div>
+                <div class="result-item"><strong>Output Label:</strong> {{ result.output_label }}</div>
+                <div class="result-item"><strong>Matched Disease:</strong> {{ result.matched_keyword }}</div>
+                <div class="result-item"><strong>Department:</strong> {{ result.department }}</div>
+                <div class="result-item"><strong>Medical Code:</strong> {{ result.code }}</div>
+                <div class="result-item full"><strong>Answer:</strong><br>{{ result.answer }}</div>
+                <div class="result-item"><strong>Confidence:</strong> {{ result.confidence }}</div>
+                <div class="result-item"><strong>Entity Linking:</strong> {{ result.entity_linking }}</div>
+                <div class="result-item full"><strong>Reasoning Path:</strong> {{ result.reasoning_path }}</div>
+                <div class="result-item"><strong>Accuracy:</strong> {{ result.accuracy }}</div>
+                <div class="result-item"><strong>F1 Score:</strong> {{ result.f1_score }}</div>
+                <div class="result-item"><strong>NDCG:</strong> {{ result.ndcg }}</div>
+                <div class="result-item"><strong>Latency:</strong> {{ result.latency }}</div>
+            </div>
+
+            <div class="list-section">
+                <h3>Suggested Treatments</h3>
+                <ul>
+                    {% for item in result.treatments %}
+                        <li>{{ item }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <div class="list-section">
+                <h3>Risk Factors</h3>
+                <ul>
+                    {% for item in result.risk_factors %}
+                        <li>{{ item }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <div class="hero-buttons">
+                <a href="/input" class="main-btn">Try Another Query</a>
+                <a href="/" class="secondary-btn">Back to Home</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,124 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    min-height: 100vh;
+    color: #fff;
+    padding: 40px 20px;
+}
+
+.page-container {
+    max-width: 1100px;
+    margin: auto;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.10);
+    backdrop-filter: blur(12px);
+    border-radius: 24px;
+    padding: 32px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    border: 1px solid rgba(255,255,255,0.15);
+}
+
+.hero-card, .large-card, .output-card {
+    width: 100%;
+}
+
+h1 {
+    font-size: 2.2rem;
+    margin-bottom: 14px;
+}
+
+p {
+    font-size: 1rem;
+    margin-bottom: 24px;
+    color: #e8e8e8;
+}
+
+label {
+    display: block;
+    margin: 18px 0 10px;
+    font-weight: 600;
+}
+
+textarea, select {
+    width: 100%;
+    padding: 16px;
+    border-radius: 14px;
+    border: none;
+    outline: none;
+    font-size: 1rem;
+    margin-bottom: 18px;
+}
+
+textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+.main-btn, .secondary-btn {
+    display: inline-block;
+    padding: 14px 22px;
+    border-radius: 14px;
+    text-decoration: none;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    margin-top: 10px;
+    margin-right: 10px;
+    transition: 0.3s ease;
+}
+
+.main-btn {
+    background: #00c6ff;
+    color: #0b1b3b;
+}
+
+.main-btn:hover {
+    transform: translateY(-2px);
+}
+
+.secondary-btn {
+    background: rgba(255,255,255,0.18);
+    color: white;
+}
+
+.feature-grid, .result-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 18px;
+    margin-top: 24px;
+}
+
+.feature-card, .result-item, .sample-box, .list-section {
+    background: rgba(255,255,255,0.08);
+    padding: 18px;
+    border-radius: 18px;
+}
+
+.result-item.full {
+    grid-column: span 2;
+}
+
+.list-section {
+    margin-top: 24px;
+}
+
+.list-section ul, .sample-box ul {
+    padding-left: 20px;
+    margin-top: 10px;
+}
+
+.list-section li, .sample-box li {
+    margin-bottom: 8px;
+}
+
+.hero-buttons {
+    margin-top: 20px;
+}
